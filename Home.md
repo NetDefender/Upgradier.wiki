@@ -10,7 +10,7 @@ Actually databases supported include:
 
 ### Getting Started
 
-If you need a fast onboarding, and you dont have time read all documentetion go here. Here it is described what packages you have to install, how to write the code to initialize the engine, how to launch the updates, and how to obtain the results.
+If you need a fast onboarding, and you dont have time to read it all, go here. It is described what packages you have to install, how to write the code to initialize the engine in a basic way, how to launch the updates, and how to obtain the results.
 
 > [Read more...](GettingStarted.md) <br/>
 
