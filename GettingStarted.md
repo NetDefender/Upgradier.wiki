@@ -42,7 +42,7 @@ If you store the sources in the file system, for example in an internal file `Da
     "Provider": "SqlServer",
     "ConnectionString": "Server=.;Initial Catalog=Test-001;Integrated Security=SSPI;TrustServerCertificate=True"
   },
-
+  ...
 ]
 ```
 
