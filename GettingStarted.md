@@ -165,9 +165,22 @@ If you need PostgreSql:
 
 #### 2.4 Set a Logger of type Microsoft.Extensions.Logging.ILogger to the Builder
 
-Add logger that you love, and get a reference to `Microsoft.Extensions.Logging.ILogger` to the Builder
+Add logger that you love, and get a reference to `Microsoft.Extensions.Logging.ILogger` to the Builder.
+
+For example, for Serilog, an example use would be:
     
 ```csharp
+    Logger serilogLogger = new LoggerConfiguration()
+        .MinimumLevel.Verbose()
+        .Enrich.FromLogContext()
+        .WriteTo.Console()
+        .WriteTo.File(new CompactJsonFormatter(), "log.txt")
+        .CreateLogger();
+
+    using ILoggerFactory loggerFactory = LoggerFactory.Create(builder => builder.AddSerilog(serilogLogger, dispose: true));
+    ILogger<Program> logger = loggerFactory.CreateLogger<Program>();
+
+    ...
     .WithLogger(logger)
 ```
 
