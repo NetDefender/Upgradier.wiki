@@ -4,7 +4,7 @@
 
 You need to install the core package [Upgradier.Core](https://www.nuget.org/packages/Upgradier.Core)
 
-For each kind of database engine, you need a package that allows update the database, and increment the version.
+For `each` kind of database engine, you need a package that allows update the database, and increment the version.
 
 If some databases are using Sql Server, add the package [Upgradier.DatabaseEngines.SqlServer](https://www.nuget.org/packages/Upgradier.DatabaseEngines.SqlServer)
 
@@ -20,6 +20,9 @@ If you store the batches on Aws, you need the package [Upgradier.BatchStrategies
 
 If you store the batches on Azure, you need the package [Upgradier.BatchStrategies.Azure](https://www.nuget.org/packages/Upgradier.BatchStrategies.Azure)
 
+If you need access Sources file from Aws, you need the package [Upgradier.SourceProviders.Aws](https://www.nuget.org/packages/Upgradier.SourceProviders.Aws)
+
+If you need access Sources file from Azure, you need the package [Upgradier.SourceProviders.Azure](https://www.nuget.org/packages/Upgradier.SourceProviders.Azure)
 
 ### 2. Instantiate a Builder
 
@@ -72,6 +75,24 @@ If you have the Sources in a web server, you can use the WebSourceProvider, opti
 ```csharp
 UpdateBuilder updateBuilder = new UpdateBuilder()
     .WithWebSourceProvider("https://my.fileserver.io/files", "Databases.json", requestMessage => requestMessage.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "..."))
+```
+
+If the sources file is in Aws:
+
+```csharp
+IAmazonS3 awsS3Client = ...
+
+UpdateBuilder updateBuilder = new UpdateBuilder()
+    .WithAwsS3SourceProvider(awsS3Client, BucketName, null, "Sources.json");
+```
+
+If the sources file is in Azure:
+
+```csharp
+BlobContainerClient blobContainerClient = ...
+
+UpdateBuilder updateBuilder = new UpdateBuilder()
+    .WithAzureBlobSourceProvider(blobContainerClient, "Sources.json")
 ```
 
 #### 2.2 Add Batches To the Builder
